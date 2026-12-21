@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mothfold</title>
+<meta name="description" content="Fold the night so matching sleepers touch, and wake the moths that carry the moon.">
+<meta name="theme-color" content="#2c1d52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mothfold">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" href="icons/splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="icons/splash/1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="preload" href="fonts/bellota-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="stage" data-label="The night cloth. Draw a line across it to fold it."></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="hud-left">
+        <span id="hudNight" class="hud-night"></span>
+        <span id="hudScore" class="hud-score"></span>
+      </div>
+      <div id="hudMoon" class="hud-moon"></div>
+      <button id="btnPause" class="round" data-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      </button>
+    </div>
+    <div class="hud-foot">
+      <button id="btnUndo" class="round tagged" data-label="Unfold the last crease">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg>
+        <i id="undoCount"></i>
+      </button>
+      <div class="status">
+        <span id="statusMain"></span>
+        <span id="statusRoom"></span>
+      </div>
+      <button id="btnKeep" class="round tagged" data-label="Your keepsakes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5h12l1.2 8.2a2 2 0 0 1-2 2.3H6.800a2 2 0 0 1-2-2.300zM8.500 9.500C8.500 6 10 4 12 4s3.500 2 3.500 5.500"/></svg>
+        <i id="keepCount"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="bubble" hidden>
+    <p id="bubbleText"></p>
+    <button id="bubbleSkip" class="plain" data-t="Skip">Skip</button>
+  </div>
+  <div id="banner" role="status" aria-live="polite"></div>
+
+  <main id="home" hidden>
+    <header>
+      <h1 data-t="Mothfold">Mothfold</h1>
+      <p id="tagline" data-t="Fold the night until it wakes.">Fold the night until it wakes.</p>
+    </header>
+    <div id="homeFoot">
+      <button id="btnLang"></button>
+      <div id="homeMenu"></div>
+    </div>
+  </main>
+
+  <div id="veil" hidden></div>
+  <section id="panel" role="dialog" aria-modal="true" hidden></section>
+
+  <div id="rotate" hidden><p data-t="Turn your phone upright to keep folding.">Turn your phone upright to keep folding.</p></div>
+
+  <div id="loading">
+    <div class="fold-loader"><b></b><b></b></div>
+    <p>Laying out the night</p>
+  </div>
+</div>
+<noscript><p style="color:#fff;padding:40px">Mothfold needs JavaScript to run.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

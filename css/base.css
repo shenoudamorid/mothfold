@@ -1,0 +1,142 @@
+@font-face { font-family: "Bellota"; src: url("../fonts/bellota-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bellota Text"; src: url("../fonts/bellota-text-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bellota Text"; src: url("../fonts/bellota-text-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@font-face { font-family: "Marhey"; src: url("../fonts/marhey-arabic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Baloo Bhaijaan 2"; src: url("../fonts/baloo-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Baloo Bhaijaan 2"; src: url("../fonts/baloo-arabic-600.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+
+:root {
+  --dusk: #2c1d52;
+  --plum: #2c1742;
+  --night: #1b2256;
+  --thread: #ffcf70;
+  --cream: #fff3e2;
+  --rose: #b9607c;
+  --apricot: #f2a07c;
+  --sky: #cbe8f3;
+  --day: #fff1d6;
+  --coral: #c8402f;
+  --top: env(safe-area-inset-top, 0px);
+  --right: env(safe-area-inset-right, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --display: "Marhey", "Bellota", "Trebuchet MS", sans-serif;
+  --text: "Baloo Bhaijaan 2", "Bellota Text", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--dusk);
+  color: var(--cream);
+  font: 400 17px/1.4 var(--text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#app {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(176deg, #2c1d52 0%, #59326a 30%, #b0587a 66%, #f2a07c 100%);
+}
+/* daylight rises behind the cloth when a night is finished */
+#app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7fc4e6 0%, #cfe9ee 46%, #ffe3b5 100%);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+#app.morning::before { opacity: 1; }
+
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; }
+
+/* A button is a patch of night, stitched on. */
+.patch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 20px;
+  border-radius: 13px 13px 13px 26px;
+  color: var(--cream);
+  font: 700 19px/1.15 var(--text);
+  text-align: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(120, 130, 220, 0.13) 0 1px, transparent 1px 5px),
+    linear-gradient(170deg, #232c69, #171d4b);
+  box-shadow: 0 4px 0 #0e1233, 0 9px 18px rgba(44, 10, 50, 0.28);
+  transition: transform 0.09s, box-shadow 0.09s;
+}
+.patch::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.6px dashed var(--thread);
+  border-radius: 9px 9px 9px 21px;
+  pointer-events: none;
+}
+.patch:active { transform: translateY(4px); box-shadow: 0 0 0 #0e1233, 0 3px 8px rgba(44, 10, 50, 0.3); }
+.patch small { display: block; font-size: 14px; font-weight: 400; opacity: 0.9; margin-top: 2px; }
+.patch.day {
+  color: var(--plum);
+  background: linear-gradient(170deg, #fffaf0, #ffe8c8);
+  box-shadow: 0 4px 0 #d79a78, 0 8px 16px rgba(44, 10, 50, 0.18);
+}
+.patch.day::after { border-color: rgba(90, 50, 106, 0.4); }
+.patch.day:active { box-shadow: 0 0 0 #d79a78; }
+.patch.warn { background: linear-gradient(170deg, #d5523f, #a8301f); box-shadow: 0 4px 0 #6f1a10; }
+.patch.warn::after { border-color: rgba(255, 255, 255, 0.6); }
+.patch[disabled] { opacity: 0.55; pointer-events: none; }
+
+.plain { padding: 10px 14px; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+.round {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(27, 20, 62, 0.55);
+  color: var(--cream);
+  flex: none;
+}
+.round svg, .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.round:active { transform: scale(0.93); }
+.round[disabled] { opacity: 0.38; }
+.tagged i {
+  position: absolute;
+  inset-inline-end: -3px;
+  top: -3px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: var(--thread);
+  color: var(--plum);
+  font: 700 14px/21px var(--text);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
